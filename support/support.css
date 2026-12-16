@@ -1,0 +1,19 @@
+.support-panel { padding:1rem; background:white; border:1px solid #d6e1e8; border-radius:.65rem; margin-block:1rem; }
+.filters { display:flex; flex-wrap:wrap; align-items:end; gap:.7rem; }
+.filters label { display:grid; gap:.2rem; }
+.filters select, main button { font:inherit; color:#14283e; background:#f6f5ff; border:1px solid #aba4cb; border-radius:.3rem; padding:.4rem .65rem; }
+main button:enabled { cursor:pointer; }
+main button:disabled { opacity:.5; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.6rem; margin-top:1rem; }
+.metric-grid > div { background:#efedff; border-radius:.35rem; padding:.65rem; }
+.metric-grid span,.metric-grid strong { display:block; }
+.metric-grid strong { color:#382888; font-size:1.2rem; }
+.table-scroll { overflow:auto; max-width:100%; }
+.support-panel table { border-collapse:collapse; width:100%; font-size:.92rem; white-space:nowrap; }
+.support-panel td,.support-panel th { padding:.45rem .65rem; text-align:left; border-bottom:1px solid #d6e1e8; }
+meter { width:5rem; }
+
+#memo table { border-collapse:collapse; width:100%; min-width:37rem; }
+#memo td, #memo th { text-align:left; vertical-align:top; border-bottom:1px solid #d6e1e8; padding:.55rem; }
+#methods dt { font-weight:700; }
+#methods dd { margin:0 0 .65rem; }
