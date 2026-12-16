@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Methodology and Controls | Trenton Wessel</title>
+<meta name="description" content="Reproduce the opening controls, aging definitions, and forecast assumptions for three synthetic financial work samples.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Financial Methodology and Controls | Trenton Wessel">
+<meta property="og:description" content="Reproduce the opening controls, aging definitions, and forecast assumptions for three synthetic financial work samples.">
+<meta property="og:url" content="https://trentonwessel-coder.github.io/TrentonWessel.github.io/financial-methodology.html">
+<meta property="og:image" content="https://trentonwessel-coder.github.io/TrentonWessel.github.io/portfolio-preview.png">
+<meta property="og:image:alt" content="Trenton Wessel portfolio featuring finance, support operations, fulfillment and catalog quality cases">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trentonwessel-coder.github.io/TrentonWessel.github.io/financial-methodology.html">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="support/support.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><div class="wrap">
+<nav class="portfolio-nav" aria-label="Portfolio"><a class="identity" href="index.html"><span>TW</span> Trenton Wessel</a><a href="index.html#projects">Work samples</a><a href="guides.html#methodology">Methodology</a><a href="index.html#contact">Contact</a></nav>
+<h1>Financial methodology and controls</h1>
+<p class="lead">Opening balances, workflow limits and reproducible checks for three independent financial operations simulations.</p>
+<div class="related"><a href="#billing">Billing reconciliation</a><a href="#collections">Collections forecast</a><a href="#claims">Healthcare claims</a><a href="#validation">Validation</a></div>
+</div></header>
+<main id="main-content" tabindex="-1" class="wrap">
+<p class="muted">All records and amounts are synthetic. The opening dataset is embedded in the project pages at baseline <code>dc45d97</code>, as of December 8, 2026. The opening snapshot remains fixed. Workbooks and workbook viewers show the opening snapshot. Demo actions affect only the current browser session.</p>
+
+<section class="guide" id="billing">
+<h2>Billing reconciliation</h2>
+<p><strong>Decision.</strong> A billing lead checks whether modeled receivables and credits tie to the ledger, then decides which exceptions to escalate and which evidence supports a correction.</p>
+<p><strong>Formula.</strong> Invoice balance = original amount + posted noncash adjustments − applied receipt effects. Sum positive balances for AR and report negative balances separately as credits. Net AR equals positive AR less credits. The control is the ledger-derived net amount minus that signed invoice total.</p>
+<ul>
+<li>Opening invoice principal $5,318,556.46 less $4,778,435.18 applied receipt effects plus −$16,578.14 adjustments gives $523,543.14 net AR. Positive AR is $608,971.38 and credits are $85,428.24. Control difference is $0.00.</li>
+<li>Open balances age from due date through December 8 in current, 1–30, 31–60, 61–90 and 91+ day buckets. December activity is partial. Monthly receipt effects include posting corrections. They do not verify bank cash or external statements.</li>
+<li>A zero-dollar control confirms internal arithmetic. It can coexist with $82,653.24 of duplicate postings still to reverse across 44 invoices, $79,988.85 in unapplied receipts, or outstanding case review. Use the case queue and ledger evidence separately.</li>
+<li>Use Explore freely to approve a matched allocation from TX-00111 to INV-10113. A balancing transfer reduces unapplied funds by the same amount. Other unmatched receipts remain investigation-only. An opening Pending approval case is a seeded queue label and carries no live approval or posting authority. Submit a new eligible proposal, then simulate sign-off. The 150 seeded Pending approval cases are part of the 898 opening cases.</li>
+</ul>
+<p><strong>Check.</strong> Read Dashboard and Controls in the Billing workbook. Follow CASE-0002 to see the case stay unresolved after a partial reversal even while the control remains zero.</p>
+<div class="related"><a href="billing.html">Billing demo</a><a href="workbook.html">Opening workbook viewer</a><a href="guides.html#billing">Guided case</a></div>
+</section>
+
+<section class="guide" id="collections">
+<h2>Collections aging and forecast</h2>
+<p><strong>Decision.</strong> A collections lead decides which accounts need a call, evidence review or escalation and compares how much cash to plan for under alternative assumptions.</p>
+<p><strong>Source and opening control.</strong> The 3,000 invoice records match Billing. The alternative opening snapshot includes 530 modeled receipts totaling $745,931.45. Positive AR before those receipts was $1,354,902.83. After those receipts it is $608,971.38 across 410 invoices in 296 accounts. Past due amounts total $334,934.26. The CSV records the added receipt effect by invoice and ties to the Billing workbook Ledger rows prefixed <code>BASE-AR-</code>.</p>
+<p><strong>Aging and priority.</strong> Count positive balances only. Days overdue is the greater of zero and days since invoice due date at December 8. The five buckets total $274,037.12, $152,242.84, $91,345.71, $42,628.00 and $48,717.71. Score each account by rounding the sum of three terms: half the maximum days overdue capped at 60, overdue dollars divided by positive AR times 25, and one point per $1,000 of open balance capped at 15. Rank by score, then past-due amount. High is 70 or more, medium is 40–69 and low is below 40. Use this as an investigation order.</p>
+<p><strong>Forecast.</strong> Multiply each eligible aging-bucket balance by its cumulative recovery rate, sum across buckets and round to cents. Exclude disputed invoices from forecast but keep them in positive AR. Promises and installment plans record intent without changing the forecast. Credits and unapplied receipts are outside positive AR.</p>
+<div class="table-scroll" tabindex="0" aria-label="Cumulative base recovery rates">
+<table>
+<thead><tr><th scope="col">Horizon</th><th scope="col">Current</th><th scope="col">1–30</th><th scope="col">31–60</th><th scope="col">61–90</th><th scope="col">91+</th><th scope="col">Base forecast</th></tr></thead>
+<tbody>
+<tr><th scope="row">30 days</th><td>55%</td><td>45%</td><td>30%</td><td>20%</td><td>10%</td><td>$260,030.78</td></tr>
+<tr><th scope="row">60 days</th><td>80%</td><td>70%</td><td>50%</td><td>35%</td><td>20%</td><td>$396,135.88</td></tr>
+<tr><th scope="row">90 days</th><td>95%</td><td>85%</td><td>70%</td><td>50%</td><td>30%</td><td>$489,612.99</td></tr>
+</tbody></table></div>
+<p><strong>Sensitivity and dispute check.</strong> Conservative multiplies rates by 0.7 and Optimistic by 1.2, capped at 100%. At 90 days, the same opening balances yield $342,729.09 or $546,125.53. In Base, open a dispute on INV-11958 and the 90-day forecast falls $1,037.65 to $488,575.34. Resolve the dispute to restore $489,612.99. The invoice balance remains $3,458.82 until a receipt posts. Rates and priority are illustrative with no demonstrated predictive accuracy against actual outcomes.</p>
+<div class="related"><a href="receivables.html">Collections demo</a><a href="finance/opening-scenario-receipts.csv" download>Download opening receipts CSV</a><a href="guides.html#collections">Guided case</a></div>
+</section>
+
+<section class="guide" id="claims">
+<h2>Healthcare claims and current denials</h2>
+<p><strong>Decision.</strong> A revenue-cycle lead reviews modeled payer balances, current denials and aging to decide where eligibility review, documentation or payment follow-up is needed.</p>
+<p><strong>Source and control.</strong> The opening Claims worksheet and viewer correspond to the 1,500 embedded claim rows in <code>healthcare.html</code>. The Summary calculates distinct populated patient IDs from the opening Claims range. It returns 500. Charges of $2,491,084.09 less $958,007.64 in contractual adjustments, $865,696.23 in insurer payments and $201,117.59 in patient payments leaves $466,262.63 in modeled AR. The difference against summed claim balances is $0.00.</p>
+<p><strong>Aging and denial denominator.</strong> Service age is calendar days from date of service to December 8, in 0–30, 31–60, 61–90 and 91+ buckets. It measures time since service. Opening current denial share is 124 / 1,500, or 8.27%. The opening reason distribution is 33 missing authorization, 32 missing documentation, 32 duplicate claims and 27 eligibility issues. The interactive current queue includes a separate awaiting-resubmission bucket when a reason is corrected and the claim is still Denied. Neither distribution measures historical performance.</p>
+<p><strong>Check.</strong> Compare Summary, Claims and Denials in the workbook, then follow CL-0007. Verify eligibility, correct the open denial and resubmit it. Confirm two separate modeled $1 postings reduce AR by $2 while the control stays zero. Payer rules are illustrative and the demo does not communicate with insurers or perform real eligibility verification.</p>
+<div class="related"><a href="healthcare.html">Claims demo</a><a href="healthcare-workbook.html">Opening workbook viewer</a><a href="guides.html#claims">Guided case</a></div>
+</section>
+
+<section class="guide" id="validation">
+<h2>Verification and audit history</h2>
+<p>From a repository copy, run <code>python tests/financial-reconciliation.py</code> with openpyxl installed. To regenerate the published scenario CSV, add <code>--write-csv</code>. To verify independently recalculated workbook copies, pass their directory. Run <code>node --test tests/*.test.cjs tests/*.test.mjs</code> for the workflow and export checks. The support workbook and its SQLite reconciliation are covered separately in the <a href="support-brief.html#methods">support methodology</a>.</p>
+<ul>
+<li><strong>Claims example.</strong> Previously a CL-0007 posting listed only status and total before/after, amount and note. The enhanced export also records UTC time, the opening eligibility issue, current reason, verification state and both payer and patient AR before and after. A $1 insurer posting changes total AR from $1,888.36 to $1,887.36 and insurer AR from $1,420.71 to $1,419.71.</li>
+<li><strong>Collections example.</strong> Previously opening a dispute logged only account, invoice, action and note. The enhanced export records UTC time, dispute None → Open, financial status Open → Open and unchanged $3,458.82 balance on INV-11958. Resolving without an open dispute is rejected without an audit entry.</li>
+<li>Timestamps are taken from the browser clock. Export the CSV before a refresh or reset if you need a copy. Reset clears the audit and restores the opening records and Base scenario. These are session-level work samples with no production database, authentication or durable audit log.</li>
+</ul>
+</section>
+</main>
+<script src="studio.js"></script></body></html>

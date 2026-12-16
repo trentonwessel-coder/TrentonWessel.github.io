@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guided Financial Operations Cases | Trenton Wessel</title>
+<meta name="description" content="Three reproducible synthetic case walkthroughs with starting balances, expected outcomes and validation checks.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guided Financial Operations Cases | Trenton Wessel">
+<meta property="og:description" content="Three reproducible synthetic case walkthroughs with starting balances, expected outcomes and validation checks.">
+<meta property="og:url" content="https://trentonwessel-coder.github.io/TrentonWessel.github.io/guides.html">
+<meta property="og:image" content="https://trentonwessel-coder.github.io/TrentonWessel.github.io/portfolio-preview.png">
+<meta property="og:image:alt" content="Trenton Wessel portfolio featuring finance, support operations, fulfillment and catalog quality cases">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trentonwessel-coder.github.io/TrentonWessel.github.io/guides.html">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><div class="wrap">
+<nav class="portfolio-nav" aria-label="Portfolio"><a class="identity" href="index.html"><span>TW</span> Trenton Wessel</a><a href="index.html#projects">Work samples</a><a href="guides.html#methodology">Methodology</a><a href="index.html#contact">Contact</a></nav>
+<h1>Guided work samples</h1><p class="lead">For the shorter version, choose a guided case from Work samples. These detailed exercises use Explore freely. Follow a reconciliation, a dispute and a claim from opening evidence to a verified outcome.</p>
+</div></header>
+<main id="main-content" tabindex="-1" class="wrap">
+<p class="muted">Synthetic opening snapshot as of December 8, 2026 · dataset version <code>dc45d97</code>. The demo sessions reset independently. The downloadable workbooks retain the opening records.</p>
+<section class="guide" id="billing">
+<h2>Billing · Reverse a duplicate receipt</h2>
+<p><strong>CASE-0002 / INV-10007 · About 3 minutes.</strong> A duplicated receipt appears as a customer credit. Establish which part of the posting can be reversed and verify the case stays open until it is fully corrected.</p>
+<figure><div class="preview">
+<div><strong>−$3,076.98</strong>Opening invoice balance after two $3,076.98 receipt effects.</div>
+<div><strong>−$3,075.98</strong>After the first $1 reversal. The case is Investigating.</div>
+<div><strong>$0.00</strong>Invoice after the final $3,075.98 reversal. The case closes.</div>
+</div><figcaption>Annotated walkthrough preview. Follow the case balance, then verify the separate unreversed-duplicates measure.</figcaption></figure>
+<a class="button" href="billing.html?mode=free">Open billing interactive demo</a>
+<ol>
+<li>Open a fresh session. Select CASE-0002. Confirm the unreversed duplicate is $3,076.98, the invoice balance is −$3,076.98 and the aggregate duplicate total is $82,653.24 across 44 invoices. To see both original ledger entries, open Invoices, search INV-10007 and select the row.</li>
+<li>Choose Reverse duplicate posting. Enter <strong>1.00</strong> and a synthetic note such as “Duplicate receipt traced to the same invoice.” Propose and simulate approval. The case is Investigating and still selectable. The aggregate duplicate total becomes $82,652.24 across 44 invoices.</li>
+<li>Try <strong>3075.99</strong> as the next reversal. Confirm it is rejected and creates no ledger or audit entry. Then propose and approve <strong>3075.98</strong> with a new note.</li>
+<li>Confirm the case is marked Resolved in Exception Review and removed from the unresolved selector. The invoice balance is $0.00 and the duplicate total is $79,576.26 across 43 invoices. The two approved posting effects are −$1.00 and −$3,075.98. The separate ledger control remains $0.00.</li>
+</ol>
+</section>
+<section class="guide" id="collections">
+<h2>Collections · Exclude a disputed invoice from forecast</h2>
+<p><strong>AC-0458 / INV-11958 · About 2 minutes.</strong> A disputed invoice is still owed in the model, but it should leave the collectible forecast until the dispute is resolved.</p>
+<figure><div class="preview">
+<div><strong>$489,612.99</strong>Opening 90-day Base forecast.</div>
+<div><strong>$488,575.34</strong>Forecast with INV-11958 excluded.</div>
+<div><strong>$489,612.99</strong>Forecast restored when the dispute is resolved.</div>
+</div><figcaption>Annotated forecast preview. The dispute changes forecast eligibility. Positive receivables stay at $608,971.38 until an actual simulated receipt is posted.</figcaption></figure>
+<a class="button" href="receivables.html?mode=free">Open collections interactive demo</a>
+<ol>
+<li>Start fresh. Search AC-0458, select the account and pick INV-11958. Confirm the invoice balance is $3,458.82 and the 30/60/90-day Base forecast is $260,030.78 / $396,135.88 / $489,612.99.</li>
+<li>Before opening a dispute, try Dispute resolved with a synthetic note. Expect rejection and no audit row. Choose Dispute opened and enter “Review supporting remittance.” The forecast moves to $259,684.90 / $395,444.12 / $488,575.34. A second opening attempt is rejected.</li>
+<li>Resolve the dispute with a note such as “Evidence reviewed in the simulation.” Confirm the three forecasts return to baseline and that the history has exactly two accepted dispute entries. A second resolution is rejected.</li>
+<li>Optionally record a $1.00 Simulated receipt. Positive receivables become $608,970.38 and the 90-day forecast becomes $489,612.69. This is a modeled scenario, not a prediction.</li>
+</ol>
+</section>
+<section class="guide" id="claims">
+<h2>Healthcare · Correct and resubmit a denial</h2>
+<p><strong>CL-0007 · About 3 minutes.</strong> A commercial claim with an eligibility issue requires a corrected submission before insurer and patient cash can be applied.</p>
+<figure><div class="preview">
+<div><strong>Denied · $1,888.36</strong>Opening claim with unverified eligibility.</div>
+<div><strong>Pending · $1,888.36</strong>Eligibility verified, denial corrected, claim resubmitted.</div>
+<div><strong>Partially paid · $1,886.36</strong>$1 insurer receipt and $1 patient receipt applied separately.</div>
+</div><figcaption>Annotated claim preview. Eligibility verification and resubmission change workflow status. Payment posting changes receivables.</figcaption></figure>
+<a class="button" href="healthcare.html?mode=free">Open claims interactive demo</a>
+<ol>
+<li>Open a fresh session, search CL-0007 and select it. Expect Denied / Eligibility issue, an opening claim balance of $1,888.36 and total AR of $466,262.63.</li>
+<li>Enter a synthetic evidence note with each action. Try Correct denial first and confirm eligibility validation rejects it. Then select Verify eligibility, Correct denial and Resubmit claim. Confirm the claim is Pending and the balance is unchanged.</li>
+<li>Post a $1.00 insurance payment and a separate $1.00 patient payment. Expect Partially paid and $1,886.36 claim AR. Total AR becomes $466,260.63 and the financial control remains $0.00.</li>
+<li>Review the five accepted audit entries. Verify a payment greater than its respective open responsibility is rejected without another audit entry.</li>
+</ol>
+</section>
+<section class="guide" id="additional"><h2>Operations and quality review</h2><p><a href="orders.html">Order fulfillment</a> · Compare the four units ordered with two packed. Ask the warehouse to recount and select a follow-up within 15–90 minutes. Review the customer update and inspect the late carrier handoff in the full queue.</p><p><a href="catalog.html">Catalog QA</a> · Hold the price mismatch and verify $24.99 with Pricing. Use the full queue to inspect both rows sharing SKU-702 and the missing category. The opening workbook records the first matching rule for each row.</p><p><a href="support.html">Support operations</a> · Inspect aged Billing Email tickets, then use the <a href="support-brief.html">decision memo</a> to review the pilot targets.</p></section><section class="guide" id="methodology">
+<h2>Methodology</h2>
+<p>See <a href="financial-methodology.html">financial methodology and reconciliation</a> for full metric definitions, opening controls, limitations and verification steps.</p>
+<p><strong>Billing.</strong> Invoice balance equals original charges plus noncash adjustments minus applied posting effects. Positive balances are receivables and negative balances are credits. Unapplied receipts remain outside invoice balances. The opening control is $0.00. An unreversed posting effect is tracked separately from that internal tie-out.</p>
+<p><strong>Collections.</strong> Aging uses positive invoice balances and days past due as of the snapshot date. The forecast applies illustrative cumulative collection rates by aging bucket. Disputed invoices are excluded. Logged promises and plans do not add forecast cash.</p>
+<p><strong>Healthcare.</strong> Outstanding AR equals charges less adjustments and insurer and patient payments. Service aging measures elapsed days from service date. Current denial share describes the current queue. The opening control is $0.00.</p>
+<p>Figures are synthetic. Source code and spreadsheet procedures are documented in the <a href="https://github.com/trentonwessel-coder/TrentonWessel.github.io">project repository</a>. The published repository reflects the production version until this candidate is deployed.</p>
+</section>
+
+</main>
+<footer><div class="wrap muted">Trenton Wessel · Independent, AI-assisted work samples using synthetic data</div></footer>
+<script src="studio.js"></script></body>
+</html>

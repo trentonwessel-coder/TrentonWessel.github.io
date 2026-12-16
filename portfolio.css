@@ -1,0 +1,78 @@
+:root { color-scheme: light; }
+.portfolio-nav { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem 1.1rem; margin:0 0 1rem; }
+.portfolio-nav a, .related a { color:inherit; text-decoration:underline; text-underline-offset:.2em; }
+.related { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+a:focus-visible, button:focus-visible { outline:3px solid #be7100; outline-offset:3px; }
+#contact { scroll-margin-top:1rem; }
+
+/* Shared controls and containment across editorial pages and the demos. */
+.visually-hidden,
+.skip-link:not(:focus) {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.skip-link:focus {
+  position:fixed;
+  z-index:50;
+  top:.5rem;
+  left:.5rem;
+  padding:.65rem .85rem;
+  border-radius:.35rem;
+  background:#fff;
+  color:#14283e;
+}
+:focus-visible, [tabindex="-1"]:focus {
+  outline:3px solid #8b4b00;
+  outline-offset:2px;
+  box-shadow:0 0 0 2px #fff;
+}
+main, section, .table-scroll, .scroll, .cards > *, .grid > *, .split > * {
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+main { overflow-wrap:anywhere; }
+.scroll, .table-scroll {
+  overflow:auto;
+  overscroll-behavior-inline:contain;
+}
+.scroll td, .table-scroll td { overflow-wrap:anywhere; }
+.controls, .toolbar, .filters, .portfolio-nav, .related { min-inline-size:0; flex-wrap:wrap; }
+input, select, textarea, button, .download { max-inline-size:100%; }
+button { white-space:normal; overflow-wrap:anywhere; }
+button[aria-disabled="true"] { opacity:.55; cursor:default; }
+button[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-4px; }
+#table th > button, #table td:first-child > button { margin:0; text-align:start; }
+#table th > button { background:#edf2f7; color:#14283e; border:1px solid #9cb0c1; }
+[role="status"]:empty { margin-block:0; }
+.workflow-error { color:#a22; font-weight:650; }
+main .aging { column-gap:.5rem; }
+.aging > * { min-inline-size:0; }
+#audit { overflow-wrap:anywhere; }
+@media (max-width: 600px) {
+  .controls > *, .toolbar > *, .filters > * { min-inline-size:0; }
+  main .controls input, main .toolbar input { min-width:0; flex:1 1 10rem; }
+  .portfolio-nav a, .related a { display:inline-flex; align-items:center; min-height:32px; }
+  main .aging { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr); }
+  main .grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 175px),1fr)); }
+  main .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%, 180px),1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior:auto; }
+}
+
+/* V2.0 acceptance fixes for financial demos and workbook viewers. */
+body footer { color:#475d74; }
+main #cards.cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+main section > a.download { display:inline-block; margin-block:0 .75rem; }
+main section > a.download + a { display:inline-block; margin-bottom:.75rem; }
+@media (min-width:780px) {
+  main #cards.cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:1440px) {
+  main #cards.cards { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}

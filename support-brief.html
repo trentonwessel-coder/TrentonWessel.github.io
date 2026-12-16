@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Operations Case Brief | Trenton Wessel</title>
+<meta name="description" content="Read a synthetic support queue decision memo, triage SOP and reproducible metric definitions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support Operations Case Brief | Trenton Wessel">
+<meta property="og:description" content="Read a synthetic support queue decision memo, triage SOP and reproducible metric definitions.">
+<meta property="og:url" content="https://trentonwessel-coder.github.io/TrentonWessel.github.io/support-brief.html">
+<meta property="og:image" content="https://trentonwessel-coder.github.io/TrentonWessel.github.io/portfolio-preview.png">
+<meta property="og:image:alt" content="Trenton Wessel portfolio featuring finance, support operations, fulfillment and catalog quality cases">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trentonwessel-coder.github.io/TrentonWessel.github.io/support-brief.html">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="support/support.css">
+<link rel="stylesheet" href="design.css"></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><div class="wrap">
+<nav class="portfolio-nav" aria-label="Portfolio"><a class="identity" href="index.html"><span>TW</span> Trenton Wessel</a><a href="index.html#projects">Work samples</a><a href="guides.html#methodology">Methodology</a><a href="index.html#contact">Contact</a></nav>
+<h1>Support operations case brief</h1>
+<p class="lead">Decision memo, triage SOP and interview walkthrough for a fictional support team.</p>
+<a class="button" href="support.html">Open the guided support case</a>
+</div></header>
+<main id="main-content" tabindex="-1" class="wrap"><div class="bookOffer"><a class="viewbook" href="sheets-support.html?from=support" target="_blank" rel="noopener" aria-label="View workbook in a new tab">View workbook <span aria-hidden="true">↗︎</span></a> Browse all worksheets and formulas without downloading Excel.</div>
+<section id="memo" class="guide">
+<h2>Decision memo</h2>
+<p><strong>To</strong> Customer Support, Billing Operations and Technical Support leads<br><strong>Snapshot</strong> November 2, 2026 at 00:00 UTC · 404 synthetic tickets</p>
+<p><strong>Decision requested.</strong> Pilot a dedicated Billing Email triage sweep and a technical handoff checklist for two weeks.</p>
+<div class="table-scroll" tabindex="0" aria-label="Stakeholder recommendations">
+<table>
+<thead><tr><th scope="col">Finding</th><th scope="col">Action and owner</th><th scope="col">Projected success criteria</th></tr></thead>
+<tbody>
+<tr><td>Billing Email accounts for 10 of 16 open tickets and all 8 aged at least 48 hours. SLA fell from 17/29 (58.6%) in weeks 1–4 to 0/36 in weeks 5–8.</td><td>Queue lead assigns twice-daily Billing Email sweeps. Billing Ops reviews aged cases first. At 6 elapsed hours, assign any unanswered case to an available owner before the 8-hour target.</td><td>Within two weeks, reduce Billing Email 48+ hour backlog from 8 to at most 4 and raise response SLA to at least 45% of eligible tickets. Monitor escalation volume as a guardrail.</td></tr>
+<tr><td>35 of 122 finally closed technical cases reopened at least once (28.7%), versus 26 among 266 other closures (9.8%).</td><td>Technical Support lead pilots a closure checklist documenting symptoms, attempted resolution, verification and the next support path. Unverified fixes go to Tier 2.</td><td>In the next two weekly intake cohorts, aim for technical reopen rate at or below 22% among finally resolved cases. Track mean resolution time and survey count to detect tradeoffs.</td></tr>
+</tbody></table>
+</div>
+<p>These are pilot targets, not measured effects. The synthetic data deliberately introduces congestion. Category differences are descriptive and cannot establish why an actual team would miss a target.</p>
+</section>
+<section id="sop" class="guide">
+<h2>Queue triage SOP</h2>
+<ol>
+<li>At the start and midpoint of each shift, filter open tickets by channel and issue. Assign one owner to unanswered Billing Email cases approaching six hours and schedule a separate sweep of cases open 48 hours or more. If coverage is limited, flag the competing priorities to the queue lead.</li>
+<li>In the case record, verify ticket ID, issue category and timeline. Record the symptom, owner, evidence, action taken and next update time. Use fictional records during this walkthrough.</li>
+<li>Escalate unassigned or near-breach cases to the queue lead. Route posting or refund issues to Billing Ops and unresolved technical incidents to Tier 2. Record destination and urgency, set an owner and confirm acceptance.</li>
+<li>Close only after verification or a documented handoff. Track reopened cases, response SLA, aged backlog and survey sample size in the weekly review. The queue lead reviews exceptions and updates routing if the pilot misses its targets.</li>
+</ol>
+</section>
+<section id="interview" class="guide">
+<h2>90-second interview walkthrough</h2>
+<ol>
+<li><strong>0–20 seconds.</strong> Introduce the fictional queue and the 404-ticket baseline. Explain that SLA is a first-response measure and that 232 of 404 eligible tickets met it.</li>
+<li><strong>20–45 seconds.</strong> Select Explore freely, then click Show aged Billing Email cases. Verify that 8 cases appear, oldest first, and use a weekly row to narrow the drilldown. Clear filters. Contrast 17/29 early with 0/36 late.</li>
+<li><strong>45–70 seconds.</strong> Open Excel’s Dashboard and trace one count to Tickets. Point to SQL query 4 for the aged cases and query 5 for the early/late comparison.</li>
+<li><strong>70–90 seconds.</strong> Propose the two-week triage pilot, name the queue lead and Billing Ops owners, and explain that the model measures scenario outcomes. Survey results represent respondents only.</li>
+</ol>
+</section>
+<section id="methods" class="guide">
+<h2>Methodology and provenance</h2>
+<p><strong>Source.</strong> <code>support-sim-1.0</code> is a new independent AI-assisted simulation. This case is separate from the Google Sheets dashboard listed on my résumé. The sample uses no confidential records, employer systems or real customer information.</p>
+<dl>
+<dt>Intake and channel distribution</dt><dd>Count source ticket IDs and divide channel volume by filtered intake. Weeks are Monday UTC intake cohorts.</dd>
+<dt>First response and final resolution</dt><dd>Mean elapsed hours from creation to each observed event. Unanswered and open cases are excluded from the respective means.</dd>
+<dt>Response SLA</dt><dd>Met if first response is at or under target. Eligible if already answered or its target window has elapsed by the snapshot. Targets are 1 hour Chat, 8 hours Email and 2 hours Phone. The model uses elapsed clock hours.</dd>
+<dt>Open backlog and aging</dt><dd>Open means final closure is absent. Age equals snapshot minus creation. The 48-hour flag includes exactly 48 hours. Weekly open counts refer to that week’s intake still open at the common snapshot.</dd>
+<dt>Reopened and escalated</dt><dd>Reopen rate divides ever-reopened tickets by finally closed tickets. Open reopen episodes are outside the dataset. Escalation rate divides flagged tickets by intake volume.</dd>
+<dt>CSAT</dt><dd>Average numeric rating on a 1–5 scale from returned surveys. Display sample size. Missing surveys are excluded.</dd>
+</dl>
+<p>The <a href="support/qa.md">QA matrix</a> describes validation rules and boundaries. Use <a href="support/queries.sql" download>the SQL file</a>, <a href="support/dataset.json" download>the source records</a> and <a href="support/Support_Operations.xlsx" download>the editable workbook</a> to reproduce the analysis.</p>
+</section>
+</main>
+<script src="studio.js"></script></body></html>

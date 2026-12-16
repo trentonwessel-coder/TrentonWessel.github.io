@@ -1,0 +1,9 @@
+window.portfolioRoutes={
+ featured:['billing','orders','catalog'],
+ finance:['billing','receivables','healthcare'],
+ operations:['orders','support','catalog'],
+ healthcare:['healthcare','billing','receivables'],
+ support:['support','orders','billing'],
+ analytics:['catalog','support','receivables'],
+ all:['billing','receivables','healthcare','orders','support','catalog']
+};
